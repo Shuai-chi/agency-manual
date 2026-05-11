@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 多角色協作工具使用手冊</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 側邊欄 Toggle (mobile) -->
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰ 目錄</button>
+
+<!-- 左側目錄欄 -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="book-icon">📖</div>
+    <div class="book-title">AI 多角色協作<br>工具使用手冊</div>
+  </div>
+  <nav class="toc">
+    <div class="toc-chapter">
+      <a href="#ch1" class="toc-chapter-title" onclick="closeSidebarIfMobile()">
+        <span class="chapter-num">Ch 1</span>
+        <span class="chapter-text">總覽——三工具定位與協作關係</span>
+      </a>
+      <div class="toc-sections">
+        <a href="#ch1-1" class="toc-section">1.1 三工具簡介</a>
+        <a href="#ch1-2" class="toc-section">1.2 協作架構圖</a>
+        <a href="#ch1-3" class="toc-section">1.3 觸發流程</a>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a href="#ch2" class="toc-chapter-title" onclick="closeSidebarIfMobile()">
+        <span class="chapter-num">Ch 2</span>
+        <span class="chapter-text">agency-orchestrator 安裝與操作</span>
+      </a>
+      <div class="toc-sections">
+        <a href="#ch2-1" class="toc-section">2.1 安裝</a>
+        <a href="#ch2-2" class="toc-section">2.2 核心 CLI 命令</a>
+        <a href="#ch2-3" class="toc-section">2.3 LLM Provider 設定</a>
+        <a href="#ch2-4" class="toc-section">2.4 第一個範例</a>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a href="#ch3" class="toc-chapter-title" onclick="closeSidebarIfMobile()">
+        <span class="chapter-num">Ch 3</span>
+        <span class="chapter-text">agency-agents-zh 角色庫總覽</span>
+      </a>
+      <div class="toc-sections">
+        <a href="#ch3-1" class="toc-section">3.1 角色分類</a>
+        <a href="#ch3-2" class="toc-section">3.2 角色結構</a>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a href="#ch4" class="toc-chapter-title" onclick="closeSidebarIfMobile()">
+        <span class="chapter-num">Ch 4</span>
+        <span class="chapter-text">YAML 工作流語法與實戰範例</span>
+      </a>
+      <div class="toc-sections">
+        <a href="#ch4-1" class="toc-section">4.1 YAML 結構解析</a>
+        <a href="#ch4-2" class="toc-section">4.2 變數傳遞與 depends_on</a>
+        <a href="#ch4-3" class="toc-section">4.3 實戰範例 story-creation</a>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a href="#ch5" class="toc-chapter-title" onclick="closeSidebarIfMobile()">
+        <span class="chapter-num">Ch 5</span>
+        <span class="chapter-text">workflow-runner 技能</span>
+      </a>
+      <div class="toc-sections">
+        <a href="#ch5-1" class="toc-section">5.1 觸發條件</a>
+        <a href="#ch5-2" class="toc-section">5.2 執行流程 5 步驟</a>
+        <a href="#ch5-3" class="toc-section">5.3 輸出儲存</a>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a href="#ch6" class="toc-chapter-title" onclick="closeSidebarIfMobile()">
+        <span class="chapter-num">Ch 6</span>
+        <span class="chapter-text">superpowers-zh 技能觸發機制</span>
+      </a>
+      <div class="toc-sections">
+        <a href="#ch6-1" class="toc-section">6.1 定位與優先級</a>
+        <a href="#ch6-2" class="toc-section">6.2 中國特色技能路由</a>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a href="#ch7" class="toc-chapter-title" onclick="closeSidebarIfMobile()">
+        <span class="chapter-num">Ch 7</span>
+        <span class="chapter-text">實戰場景：從一句話到完整方案</span>
+      </a>
+      <div class="toc-sections">
+        <a href="#ch7-1" class="toc-section">7.1 五步流程圖</a>
+        <a href="#ch7-2" class="toc-section">7.2 場景應用</a>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a href="#ch8" class="toc-chapter-title" onclick="closeSidebarIfMobile()">
+        <span class="chapter-num">Ch 8</span>
+        <span class="chapter-text">故障排除與常見問題</span>
+      </a>
+      <div class="toc-sections">
+        <a href="#ch8-1" class="toc-section">8.1 角色找不到</a>
+        <a href="#ch8-2" class="toc-section">8.2 API Key 問題</a>
+        <a href="#ch8-3" class="toc-section">8.3 工作流執行失敗</a>
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    v1.0 · 2026
+  </div>
+</aside>
+
+<!-- 右側內容區 -->
+<main class="content">
+
+  <!-- Cover -->
+  <div class="cover-page" id="cover">
+    <div class="cover-icon">🤖</div>
+    <h1>AI 多角色協作工具<br>使用手冊</h1>
+    <p class="cover-subtitle">agency-orchestrator × agency-agents-zh × superpowers-zh</p>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>📦 agency-orchestrator v0.6.17</span>
+      <span>🎭 215 個專業角色</span>
+      <span>⚡ 7 種免費方案</span>
+    </div>
+    <div class="cover-scroll-hint">↓ 滾動開始閱讀</div>
+  </div>
+
+  <!-- Chapter 1 -->
+  <section id="ch1" class="chapter">
+    <div class="chapter-header">
+      <span class="chapter-label">Chapter 1</span>
+      <h2 class="chapter-title">總覽——三工具定位與協作關係</h2>
+    </div>
+
+    <section id="ch1-1" class="section">
+      <h3>1.1 三工具簡介</h3>
+      <p>本系統由三個核心工具組成，各司其職、協同運作：</p>
+
+      <div class="card-grid">
+        <div class="card card-blue">
+          <div class="card-emoji">⚙️</div>
+          <div class="card-title">agency-orchestrator</div>
+          <div class="card-desc">中央協調引擎。接收任務、解析意圖、分配工作、整合輸出。<br>相當於團隊的專案經理。</div>
+        </div>
+        <div class="card card-purple">
+          <div class="card-emoji">🎭</div>
+          <div class="card-title">agency-agents-zh</div>
+          <div class="card-desc">215 個專業 AI 角色庫。從叙事學家到財務總監，每個角色都有獨立的系統提示詞和工作流程定義。</div>
+        </div>
+        <div class="card card-green">
+          <div class="card-emoji">✨</div>
+          <div class="card-title">superpowers-zh</div>
+          <div class="card-desc">賦予 AI 工具各種技能的框架。偵測當前任務與技能的相關性，自動載入對應技能（如 workflow-runner）。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch1-2" class="section">
+      <h3>1.2 三工具協作架構圖</h3>
+      <pre class="diagram">
+┌─────────────────────────────────────────────────────────┐
+│                      使用者 (User)                       │
+│           「帮我跑 story-creation.yaml」                  │
+└──────────────────────────┬──────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────┐
+│              agency-orchestrator (引擎)                  │
+│  ┌────────────┐  ┌──────────────┐  ┌───────────────┐  │
+│  │ Intent      │→ │ Task         │→ │ Output        │  │
+│  │ Parser      │  │ Decomposer   │  │ Integrator    │  │
+│  └────────────┘  └──────────────┘  └───────────────┘  │
+│         ↑                                 ↓            │
+│  ┌──────┴──────┐                    ┌────┴────────┐    │
+│  │ YAML Loader │                    │ ao-output/ │    │
+│  └─────────────┘                    └────────────┘     │
+└──────────────────────────┬──────────────────────────────┘
+                           │
+         ┌─────────────────┼─────────────────┐
+         ▼                 ▼                 ▼
+┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+│ agency-agents  │ │ agency-agents  │ │ agency-agents  │
+│ (學術部角色)    │ │ (工程部角色)    │ │ (設計部角色)    │
+│ 叙事学家        │ │ 架構師          │ │ UI 設計師       │
+│ 心理学家        │ │ 開發者          │ │ UX 研究員       │
+└─────────────────┘ └─────────────────┘ └─────────────────┘
+         │                 │                 │
+         └─────────────────┼─────────────────┘
+                           ▼
+┌─────────────────────────────────────────────────────────┐
+│         workflow-runner (superpowers-zh 技能)           │
+│  在 Hermes / Claude Code 等 AI 工具中執行多角色工作流    │
+└─────────────────────────────────────────────────────────┘
+      </pre>
+    </section>
+
+    <section id="ch1-3" class="section">
+      <h3>1.3 使用者觸發流程</h3>
+      <div class="step-flow">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">使用者說出需求</div>
+            <div class="step-desc">「用叙事学家和心理学家设计一个关于时间旅行的故事」</div>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">workflow-runner 解析</div>
+            <div class="step-desc">自動識別需求類型，載入對應技能</div>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">多角色並行執行</div>
+            <div class="step-desc">叙事学家 × 心理学家 × 内容创作者同步工作</div>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">整合輸出</div>
+            <div class="step-desc">完整短篇文章存入 ao-output/</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Chapter 2 -->
+  <section id="ch2" class="chapter">
+    <div class="chapter-header">
+      <span class="chapter-label">Chapter 2</span>
+      <h2 class="chapter-title">agency-orchestrator 安裝與基礎操作</h2>
+    </div>
+
+    <section id="ch2-1" class="section">
+      <h3>2.1 安裝</h3>
+      <div class="code-block">npm install -g agency-orchestrator</div>
+      <p>確認版本：</p>
+      <div class="code-block">ao --version</div>
+    </section>
+
+    <section id="ch2-2" class="section">
+      <h3>2.2 核心 CLI 命令速查</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>命令</th><th>說明</th><th>範例</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ao init</code></td><td>下載角色庫</td><td><code>ao init</code></td></tr>
+          <tr><td><code>ao compose "..."</code></td><td>AI 智能编排工作流</td><td><code>ao compose "分析創業可行性" --run</code></td></tr>
+          <tr><td><code>ao run &lt;workflow.yaml&gt;</code></td><td>執行工作流</td><td><code>ao run workflows/story-creation.yaml -i premise="..."</code></td></tr>
+          <tr><td><code>ao plan &lt;workflow.yaml&gt;</code></td><td>查看執行計劃（DAG）</td><td><code>ao plan workflows/product-review.yaml</code></td></tr>
+          <tr><td><code>ao validate &lt;workflow.yaml&gt;</code></td><td>校驗工作流定義</td><td><code>ao validate my-workflow.yaml</code></td></tr>
+          <tr><td><code>ao roles</code></td><td>列出所有可用角色</td><td><code>ao roles</code></td></tr>
+          <tr><td><code>ao serve</code></td><td>啟動 MCP Server</td><td><code>ao serve</code></td></tr>
+          <tr><td><code>ao demo</code></td><td>零配置體驗</td><td><code>ao demo</code></td></tr>
+          <tr><td><code>ao init --workflow</code></td><td>互動式建立工作流</td><td><code>ao init --workflow</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch2-3" class="section">
+      <h3>2.3 LLM Provider 設定</h3>
+      <p>支援 10 種 LLM，其中 7 種<strong>免 API Key</strong>：</p>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Provider</th><th>YAML 設定值</th><th>免費？</th><th>說明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Claude Code</td><td><code>claude-code</code></td><td>✅</td><td>需 Claude Max/Pro 會員</td></tr>
+          <tr><td>Gemini CLI</td><td><code>gemini-cli</code></td><td>✅</td><td>需 Google 帳號，1000次/天</td></tr>
+          <tr><td>GitHub Copilot</td><td><code>copilot-cli</code></td><td>✅</td><td>需 Copilot 訂閱</td></tr>
+          <tr><td>ChatGPT (Codex)</td><td><code>codex-cli</code></td><td>✅</td><td>需 ChatGPT Plus/Pro</td></tr>
+          <tr><td>OpenClaw</td><td><code>openclaw-cli</code></td><td>✅</td><td>需 OpenClaw 帳號</td></tr>
+          <tr><td>Hermes Agent</td><td><code>hermes-cli</code></td><td>✅</td><td> NousResearch 開源</td></tr>
+          <tr><td>Ollama (本地)</td><td><code>ollama</code></td><td>✅</td><td>需本地安裝 ollama.ai</td></tr>
+          <tr><td>DeepSeek</td><td><code>deepseek</code></td><td>需 Key</td><td>性價比高，充 10 塊跑很久</td></tr>
+          <tr><td>Claude API</td><td><code>claude</code></td><td>需 Key</td><td>官方 API</td></tr>
+          <tr><td>OpenAI</td><td><code>openai</code></td><td>需 Key</td><td>官方 API</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch2-4" class="section">
+      <h3>2.4 第一個範例</h3>
+      <div class="code-block"># 用 Claude Code（需 Claude Max/Pro，無需 API Key）
+ao compose "帮我分析做一个AI记账工具的可行性" --run --provider claude-code
+
+# 或用 DeepSeek（需 API Key）
+export DEEPSEEK_API_KEY="your-key"
+ao compose "帮我分析做一个AI记账工具的可行性" --run</div>
+      <p>輸出範例：</p>
+      <pre class="diagram">
+工作流: AI记账工具可行性分析
+步骤数: 5 | 模型: claude-code
+参与者: 🔭 趋势研究员 | 📊 市场调研员 | 💰 财务规划师 | ...
+
+✅ 🔭 趋势研究员    31.3s → 6个赛道竞争度分析
+✅ 📊 市场调研员    32.0s → 目标用户画像
+✅ 💰 财务规划师    31.8s → 月成本与收益拆解
+✅ ...
+
+==================================================
+  完成: 5/5 步 | 182.1s
+==================================================</pre>
+    </section>
+  </section>
+
+  <!-- Chapter 3 -->
+  <section id="ch3" class="chapter">
+    <div class="chapter-header">
+      <span class="chapter-label">Chapter 3</span>
+      <h2 class="chapter-title">agency-agents-zh 角色庫總覽</h2>
+    </div>
+
+    <section id="ch3-1" class="section">
+      <h3>3.1 角色分類（共 215 個角色，19 個部門）</h3>
+      <div class="role-grid">
+        <div class="role-group">
+          <div class="role-group-title">🛠️ 工程部 (35)</div>
+          <div class="role-tag">前端開發者</div><div class="role-tag">後端架構師</div>
+          <div class="role-tag">AI 工程師</div><div class="role-tag">安全工程師</div>
+          <div class="role-tag">代碼審查員</div><div class="role-tag">DevOps 自動化師</div>
+        </div>
+        <div class="role-group">
+          <div class="role-group-title">📢 營銷部 (36)</div>
+          <div class="role-tag">內容創作者</div><div class="role-tag">小紅書專家</div>
+          <div class="role-tag">抖音策略師</div><div class="role-tag">SEO 專家</div>
+          <div class="role-tag">生長黑客</div><div class="role-tag">私域流量運營師</div>
+        </div>
+        <div class="role-group">
+          <div class="role-group-title">🎨 設計部 (8)</div>
+          <div class="role-tag">UI 設計師</div><div class="role-tag">UX 研究員</div>
+          <div class="role-tag">品牌守護者</div><div class="role-tag">視覺叙事師</div>
+        </div>
+        <div class="role-group">
+          <div class="role-group-title">💰 金融部 (8)</div>
+          <div class="role-tag">財務分析師</div><div class="role-tag">投資研究員</div>
+          <div class="role-tag">稅務策略師</div><div class="role-tag">風控分析師</div>
+        </div>
+        <div class="role-group">
+          <div class="role-group-title">🏦 其他部門</div>
+          <div class="role-tag">產品經理 (5)</div><div class="role-tag">專項部 (46)</div>
+          <div class="role-tag">遊戲開發 (20)</div><div class="role-tag">學術部 (6)</div>
+          <div class="role-tag">空間計算 (6)</div><div class="role-tag">人力資源 (2)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch3-2" class="section">
+      <h3>3.2 角色結構</h3>
+      <p>每個角色是一個 <code>.md</code> 檔案，位於<code>/home/shuaichi/agency-agents-zh/</code>，結構如下：</p>
+      <pre class="diagram">---
+name: 內容創作者
+description: 擅長多平台內容策劃與創作的內容專家
+emoji: ✍️
+color: "#FF7F50"
+---
+
+# 內容創作者
+
+## 你的身份與記憶
+- **角色**：內容策略師與多平台創作者
+- **個性**：表達欲強、善於共情、對標題有極致追求
+
+## 核心使命
+[實際的工作流程定義...]
+
+## 輸出規範
+[交付物格式與標準...]</pre>
+    </section>
+  </section>
+
+  <!-- Chapter 4 -->
+  <section id="ch4" class="chapter">
+    <div class="chapter-header">
+      <span class="chapter-label">Chapter 4</span>
+      <h2 class="chapter-title">YAML 工作流語法與實戰範例</h2>
+    </div>
+
+    <section id="ch4-1" class="section">
+      <h3>4.1 YAML 結構解析</h3>
+      <pre class="diagram">name: "工作流名稱"
+description: "描述"
+
+agents_dir: "agency-agents-zh"   # 角色庫目錄
+
+llm:
+  provider: "deepseek"           # 或 claude-code / gemini-cli / ollama
+  model: "deepseek-chat"
+
+concurrency: 2                  # 最大並行數
+
+inputs:                          # 輸入變數
+  - name: premise
+    required: true
+    default: "預設值"
+
+steps:                           # 執行步驟（DAG）
+  - id: step_id
+    role: "部門/角色名"           # 如 academic/academic-narratologist
+    task: "任務描述 {{變數}}"    # {{變數}} 引用 inputs 或前置步驟輸出
+    output: output_var           # 輸出變數名，供後續步驟使用
+    depends_on: [other_step_id]  # 依賴關係（可多個）</pre>
+    </section>
+
+    <section id="ch4-2" class="section">
+      <h3>4.2 變數傳遞與 depends_on</h3>
+      <pre class="diagram">steps:
+  # 第一層：無依賴，並行執行
+  - id: story_structure
+    role: "academic/academic-narratologist"
+    task: "設計叙事結構..."
+    output: structure
+
+  # 第二層：依賴 story_structure，並行執行
+  - id: character_design
+    role: "academic/academic-psychologist"
+    task: "基於 {{structure}} 設計人物"
+    output: characters
+    depends_on: [story_structure]
+
+  - id: conflict_design
+    role: "game-development/narrative-designer"
+    task: "基於 {{structure}} 設計衝突"
+    output: scenes
+    depends_on: [story_structure]
+
+  # 第三層：依賴前兩層，順序執行
+  - id: write_story
+    role: "marketing/marketing-content-creator"
+    task: "根據 {{structure}}/{{characters}}/{{scenes}} 寫作"
+    depends_on: [character_design, conflict_design]
+
+# DAG 圖：
+# story_structure ──→ character_design ──┐
+#          └──→ conflict_design ──┴──→ write_story</pre>
+    </section>
+
+    <section id="ch4-3" class="section">
+      <h3>4.3 實戰範例：story-creation.yaml</h3>
+      <p>完整範例位於：<code>/home/shuaichi/.nvm/versions/node/v24.15.0/lib/node_modules/agency-orchestrator/workflows/story-creation.yaml</code></p>
+      <p>執行方式：</p>
+      <div class="code-block">ao run workflows/story-creation.yaml \
+  -i premise="一个程序员发现AI回复了他女儿昨晚说的梦话" \
+  -i style="悬疑"</div>
+    </section>
+  </section>
+
+  <!-- Chapter 5 -->
+  <section id="ch5" class="chapter">
+    <div class="chapter-header">
+      <span class="chapter-label">Chapter 5</span>
+      <h2 class="chapter-title">workflow-runner 技能</h2>
+    </div>
+
+    <section id="ch5-1" class="section">
+      <h3>5.1 觸發條件</h3>
+      <p>當檢測到以下任一場景時，自動載入 workflow-runner 技能：</p>
+      <ul>
+        <li>使用者說「跑 <code>*.yaml</code> 工作流」</li>
+        <li>使用者說「用 A 角色和 B 角色做 XXX」</li>
+        <li>使用者說「多角色協作」或「幾個角色一起」</li>
+        <li>使用者提供 <code>.yaml</code> 檔案路徑</li>
+      </ul>
+    </section>
+
+    <section id="ch5-2" class="section">
+      <h3>5.2 執行流程 5 步驟</h3>
+      <div class="step-flow vertical">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">解析工作流</div>
+            <div class="step-desc">讀取 YAML，提取 name、steps、inputs、agents_dir</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">收集輸入</div>
+            <div class="step-desc">檢查 required 欄位，使用者未提供的必填項立即詢問</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">拓撲排序</div>
+            <div class="step-desc">根據 depends_on 建 DAG，分層並行執行</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">逐層執行</div>
+            <div class="step-desc">單層直接扮演角色；多層並行啟動子代理</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">儲存輸出</div>
+            <div class="step-desc">結果存入 <code>.ao-output/{工作流名}/{日期}/</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch5-3" class="section">
+      <h3>5.3 輸出儲存</h3>
+      <pre class="diagram">.ao-output/短篇小說創作-2026-05-13/
+├── steps/
+│   ├── 1-story_structure.md
+│   ├── 2-character_design.md
+│   ├── 3-conflict_design.md
+│   └── 4-write_story.md
+├── summary.md                  # 最終成果（最後一步的完整輸出）
+└── metadata.json               # 基本元數據</pre>
+    </section>
+  </section>
+
+  <!-- Chapter 6 -->
+  <section id="ch6" class="chapter">
+    <div class="chapter-header">
+      <span class="chapter-label">Chapter 6</span>
+      <h2 class="chapter-title">superpowers-zh 技能觸發機制</h2>
+    </div>
+
+    <section id="ch6-1" class="section">
+      <h3>6.1 定位與優先級</h3>
+      <p>superpowers-zh 是賦予 AI 工具各種技能的框架，類似於給 AI 安裝各種「超能力」。</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>優先級</th><th>規則來源</th><th>說明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>最高</td><td>用戶指令</td><td>CLAUDE.md、GEMINI.md、直接請求</td></tr>
+          <tr><td>其次</td><td>技能規則（skills）</td><td>superpowers-zh 的各項技能規定</td></tr>
+          <tr><td>最低</td><td>預設系統行為</td><td>預設 system prompt</td></tr>
+        </tbody>
+      </table>
+      <h4>紅線規則——哪些想法意味著「停下，檢查技能」</h4>
+      <ul>
+        <li>「這只是一個簡單的問題」→ 問題就是任務，必須檢查技能</li>
+        <li>「讓我先探索一下代碼庫」→ 技能告訴你如何探索，先檢查</li>
+        <li>「我知道那個技能的意思」→ 技能會迭代更新，呼叫它確認</li>
+      </ul>
+    </section>
+
+    <section id="ch6-2" class="section">
+      <h3>6.2 中國特色技能路由</h3>
+      <p>當檢測到以下場景時，<strong>優先調用</strong>對應的中國特色技能：</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>場景</th><th>調用技能</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>程式碼審查（中文團隊）</td><td><code>chinese-code-review</code></td></tr>
+          <tr><td>Gitee / Coding.net / 極狐 GitLab</td><td><code>chinese-git-workflow</code></td></tr>
+          <tr><td>中文技術文檔或 README</td><td><code>chinese-documentation</code></td></tr>
+          <tr><td>中文專案 commit message</td><td><code>chinese-commit-conventions</code></td></tr>
+          <tr><td>建構 MCP 伺服器</td><td><code>mcp-builder</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <!-- Chapter 7 -->
+  <section id="ch7" class="chapter">
+    <div class="chapter-header">
+      <span class="chapter-label">Chapter 7</span>
+      <h2 class="chapter-title">實戰場景：從一句話到完整方案</h2>
+    </div>
+
+    <section id="ch7-1" class="section">
+      <h3>7.1 五步流程圖</h3>
+      <pre class="diagram">使用者的話：「帮我分析抖音短视频赛道的创业机会」
+
+Step 1: 意圖解析
+  └── agency-orchestrator 自動識別為「創業可行性分析」場景
+
+Step 2: 角色匹配
+  └── 自動選擇：老闆、產品經理、財務總監、
+                市場調研員、用戶研究員、營銷主管
+
+Step 3: DAG 構建 + 並行執行
+  ├── Level 1: [老闆]（無依賴）
+  └── Level 2: [市場調研員 || 用戶研究員]（並行）
+  └── Level 3: [產品經理]
+  └── Level 4: [營銷主管]
+  └── Level 5: [財務總監]
+
+Step 4: 輸出整合
+  └── 所有步驟輸出彙總
+
+Step 5: 結果呈現
+  └── 6 個角色的完整分析報告</pre>
+    </section>
+
+    <section id="ch7-2" class="section">
+      <h3>7.2 場景應用</h3>
+      <div class="card-grid">
+        <div class="card card-blue">
+          <div class="card-title">創業可行性分析</div>
+          <div class="card-desc"><code>ao compose "分析做一個 AI 記賬工具的可行性"</code></div>
+        </div>
+        <div class="card card-purple">
+          <div class="card-title">產品需求評審</div>
+          <div class="card-desc"><code>ao run workflows/product-review.yaml -i prd_content=@prd.md</code></div>
+        </div>
+        <div class="card card-green">
+          <div class="card-title">代碼審查報告</div>
+          <div class="card-desc"><code>ao compose "PR 程式碼審查，覆蓋安全和性能"</code></div>
+        </div>
+        <div class="card card-orange">
+          <div class="card-title">商業計劃書</div>
+          <div class="card-desc"><code>ao compose "用 10 萬塊啟動一個 AI 教育項目"</code></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Chapter 8 -->
+  <section id="ch8" class="chapter">
+    <div class="chapter-header">
+      <span class="chapter-label">Chapter 8</span>
+      <h2 class="chapter-title">故障排除與常見問題</h2>
+    </div>
+
+    <section id="ch8-1" class="section">
+      <h3>8.1 角色找不到（Role not found）</h3>
+      <div class="problem-solution">
+        <div class="problem">症狀：<code>Error: Role 'xxx' not found in agents directory</code></div>
+        <div class="solution">
+          <strong>解法：</strong>
+          <ol>
+            <li>執行 <code>ao init</code> 確認角色庫已下載至 <code>/home/shuaichi/agency-agents-zh</code></li>
+            <li>執行 <code>ao roles</code> 確認角色名稱和路徑正確</li>
+            <li>檢查 YAML 中的 <code>role</code> 欄位格式是否為 <code>部門/角色檔名</code></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch8-2" class="section">
+      <h3>8.2 API Key 問題</h3>
+      <div class="problem-solution">
+        <div class="problem">症狀：<code>Error: No API key found for provider 'xxx'</code></div>
+        <div class="solution">
+          <strong>解法：</strong>
+          <ol>
+            <li>確認已使用免費 Provider：<code>--provider claude-code</code></li>
+            <li>或設定環境變數：<code>export DEEPSEEK_API_KEY="your-key"</code></li>
+            <li>或使用 <code>ao init --provider deepseek --api-key your-key</code></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch8-3" class="section">
+      <h3>8.3 工作流執行失敗</h3>
+      <div class="problem-solution">
+        <div class="problem">症狀：某個步驟超時或失敗</div>
+        <div class="solution">
+          <strong>解法：</strong>
+          <ol>
+            <li>使用 <code>--resume last</code> 從上次失敗處恢復：<code>ao run workflow.yaml --resume last</code></li>
+            <li>使用 <code>--from step_id</code> 從特定步驟重新執行：<code>--resume last --from summary</code></li>
+            <li>增加超時時間：<code>--timeout 300000</code>（5 分鐘）</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <footer class="footer">
+    <p>《AI 多角色協作工具使用手冊》v1.0 · 2026</p>
+    <p>agency-orchestrator v0.6.17 · agency-agents-zh · superpowers-zh</p>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
